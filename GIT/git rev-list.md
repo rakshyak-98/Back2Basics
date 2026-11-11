@@ -1,3 +1,4 @@
+list commit objects reachable from given commit or reference.
 
 ## Git commit conflicts
 
