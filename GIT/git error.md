@@ -38,3 +38,5 @@ git reset --hard origin/main
 ```
 > [!WARNING]
 > if you want to discard local changes and fully replace them with the remote repository
+
+## Why Git rejected your push "non-fast-forward"

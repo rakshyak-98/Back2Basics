@@ -1,3 +1,4 @@
+zero values : is the default value automatically assigend to a variable when you declare it without explicitly initializing it.
 
 `package main` tells the Go compiler: "The package is the entry point of an executable program". Without this Go treats the code as a reusable library/package.
 

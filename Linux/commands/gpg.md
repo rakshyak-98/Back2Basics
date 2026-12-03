@@ -1,6 +1,38 @@
 ### Verify gpg key
 
 ```bash
+gpg --full-generate-key;
+
+# [ list keys ]
+gpg --list-keys; # pulic keys
+gpg --list-secret-keys; # private keys
+gpg --list-secret-keys --keyid-format=long;
+gpg --finterprint <keyid>
+
+```
+
+```bash
+# [ export keys ]
+gpg --export -a <keyid> pub.asc;
+gpg --export-secret-keys -a <keyId> priv.asc; #private key; guard this file
+
+# -o stdout to location
+gpg --export -o public.asc <userId>;
+gpg --export-secret-keys -o private.asc <userId>;
+
+gpg --import pub.asc #import a key
+
+```
+
+```bash
+# [ edit key ]
+gpg --edit-key; # init intrective terminal
+gpg --sign-kye <keyid>; #certify someone else's key after verifying the fingerprint
+gpg --delete-key <keyid>
+gpg --delete-secret-key <keyid>
+```
+
+```bash
 # 1. Extract the fingure print
 gpg --no-default-keyring --keyring /usr/share/keyrings/nginx.gpg --fingerprint; 
 
@@ -23,22 +55,6 @@ diff -s localkey.gpg officialkey.gpg.gpg
 gpgconf --list-dir;
 gpg --refresh-keys;
 
-# [ list keys ]
-gpg --list-keys; # pulic keys
-gpg --list-secret-keys; # private keys
-gpg --list-secret-keys --keyid-format=long;
-
-# [ export keys ]
-gpg --export-secret-keys -a KEY_ID > my_private_key.asc; # -a ASCII-armored
-gpg --export -a KEY_ID > my_public_key.asc;
-# -o stdout to location
-gpg --export -o public.asc <user ID>;
-gpg --export-secret-keys -o private.asc <user ID>;
-gpg --full-generate-key;
-
-# [ edit key ]
-gpg --edit-key; # init intrective terminal
-
 # [ verification ]
 gpg --verify "signature file"; # verify signature
 gpg --detach-sign "file.txt"; # create a detach sign to verify.
@@ -57,7 +73,7 @@ gpg --import "file"; # import gpg public key from a file.
 ### Encryption
 ```bash
 # [ encryption ]
-gpg --sign -u user@example.com mydocument.txt
+gpg --sign -u user@example.com <file> 
 gpg -e binary_publickey file.asc
 gpg --encrypt plain.txt
 gpg --encrypt --recipient recipient_name --output "enc.gpg" "file"
@@ -124,7 +140,8 @@ rm -rf ~/.gnupg/ # gpg stores your keys in files in directory
 >  After your key pair is generated, you may want to create a revocation certificate. the owner of a cryptographic key pair to declare that their public key should no longer be used for encryption, decryption, or digital signatures. Essentially, it revokes the validity of the associated public key.
 
 ```bash
-gpg --gen-revoke <ID>
+gpg --gen-revoke -o revoke.asc <keyid>
+gpg --import revoke.asc
 ```
 
 ### edit key
