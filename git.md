@@ -20,3 +20,10 @@ GitHub has no true fast-forward only merge button. The closest setting is **Requ
 ## How git space in system but keeping full repository
 Git uses a mechanism called **Content-Addressable Storage (CAS)** combined with object deduplication. *The fundamental idea is that Git stores objects based on thier content, not their filenames or directory locations.*
 - this means idential ontent can be referenced multiple times without storing multiple copies of the underlying Git object.
+
+## Git Rerere
+Git Rerere sand for "Reuse Recorded Resolution". When enabled, it saves how you resolved a conflict and authomatically reuses that same resolution the next time and identical conflict occurs.
+- it is useful for long-lived feature branches (life refactors) and when rebasing, especially when the same merge confilicts repeatedly appear during multiple rebase operations.
+```bash
+git config rerere.enabled true
+```
